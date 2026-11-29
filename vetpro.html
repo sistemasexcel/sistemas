@@ -1,0 +1,950 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VETPRO Web - Sistema Veterinario Integral en la Nube | Sistemas Excel</title>
+    <meta name="description"
+        content="VETPRO es el sistema web integral para clínicas veterinarias y pet shops. Citas, historias clínicas, vacunas, hospitalización, grooming, POS y farmacia en la nube sin mensualidades.">
+    <link rel="icon" type="image/jpeg" href="img/logo.jpeg">
+    <link rel="apple-touch-icon" href="img/logo.jpeg">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7323567232551802"
+        crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --bg: #0a0f1e;
+            --bg2: #0d1424;
+            --panel: rgba(255, 255, 255, 0.04);
+            --line: rgba(255, 255, 255, 0.09);
+            --green: #22c55e;
+            --green2: #16a34a;
+            --green-soft: rgba(34, 197, 94, 0.12);
+            --emerald: #4ade80;
+            --teal: #14b8a6;
+            --teal-soft: rgba(20, 184, 166, 0.12);
+            --text: #cbd5e1;
+            --muted: #8b9bb4;
+            --white: #ffffff;
+            --radius: 16px;
+            --mono: 'JetBrains Mono', monospace;
+            --shadow-green: 0 16px 40px -14px rgba(34, 197, 94, 0.55);
+            --vet-gradient: linear-gradient(135deg, #14b8a6 0%, #22c55e 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Sora', sans-serif;
+            color: var(--white);
+            letter-spacing: -0.02em;
+        }
+
+        .top-bar {
+            background: #060913;
+            border-bottom: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.85rem;
+            padding: 8px 0;
+        }
+
+        .top-bar a {
+            color: var(--muted);
+            transition: color .2s;
+            text-decoration: none;
+        }
+
+        .top-bar a:hover {
+            color: var(--emerald);
+        }
+
+        .navbar {
+            background: rgba(10, 15, 30, 0.88) !important;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--line);
+            padding: 12px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35) !important;
+        }
+
+        .brand-logo {
+            height: 44px;
+            border-radius: 10px;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+        }
+
+        .brand-text {
+            font-family: 'Sora', sans-serif;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: #fff;
+            letter-spacing: -0.03em;
+        }
+
+        .nav-link {
+            color: #cbd5e1 !important;
+            font-weight: 500;
+            font-size: 0.94rem;
+            padding: 8px 14px !important;
+            border-radius: 8px;
+            transition: color .2s, background .2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #fff !important;
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .btn-nav-cta {
+            background: linear-gradient(135deg, var(--green), var(--green2));
+            color: #05130a !important;
+            font-weight: 700;
+            border-radius: 10px;
+            padding: 9px 18px !important;
+            box-shadow: 0 10px 24px -10px rgba(34, 197, 94, .6);
+            border: 0;
+        }
+
+        .hero-product {
+            position: relative;
+            padding: 90px 0 80px;
+            background:
+                radial-gradient(900px 500px at 85% 15%, rgba(20, 184, 166, 0.16), transparent 60%),
+                radial-gradient(800px 450px at 10% 80%, rgba(34, 197, 94, 0.14), transparent 60%),
+                linear-gradient(180deg, #070b17 0%, #0a0f1e 100%);
+            border-bottom: 1px solid var(--line);
+            overflow: hidden;
+        }
+
+        .hero-badge-p {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(20, 184, 166, 0.12);
+            border: 1px solid rgba(20, 184, 166, 0.35);
+            color: #5eead4;
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 20px;
+        }
+
+        .hero-product h1 {
+            font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+            font-weight: 800;
+            line-height: 1.12;
+            margin-bottom: 18px;
+        }
+
+        .hero-product h1 .grad {
+            background: linear-gradient(135deg, #5eead4 0%, #4ade80 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-product p.lead {
+            color: #cbd5e1;
+            font-size: 1.08rem;
+            line-height: 1.75;
+            margin-bottom: 28px;
+        }
+
+        .feature-chip-p {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--line);
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            color: #e2e8f0;
+        }
+
+        .btn-ghost-p {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all .2s;
+        }
+
+        .btn-ghost-p:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .sec {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .sec-head {
+            margin-bottom: 52px;
+        }
+
+        .sec-head .tag {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #5eead4;
+            background: rgba(20, 184, 166, 0.12);
+            border: 1px solid rgba(20, 184, 166, 0.3);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .sec-head h2 {
+            font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+            font-weight: 800;
+        }
+
+        .module-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 26px;
+            height: 100%;
+            transition: transform .25s, border-color .25s, background .25s;
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(20, 184, 166, 0.45);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .module-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+        }
+
+        .pricing-card-p {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+            border: 1px solid rgba(20, 184, 166, 0.45);
+            border-radius: 24px;
+            padding: 36px 32px;
+            position: relative;
+            box-shadow: 0 24px 60px -20px rgba(20, 184, 166, 0.25);
+        }
+
+        .price-val {
+            font-family: 'Sora', sans-serif;
+            font-size: 3.1rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .pricing-list {
+            list-style: none;
+            padding: 0;
+            margin: 24px 0;
+        }
+
+        .pricing-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 0;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 28px 24px;
+            height: 100%;
+            position: relative;
+        }
+
+        .step-num {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #5eead4;
+            background: rgba(20, 184, 166, 0.14);
+            border: 1px solid rgba(20, 184, 166, 0.35);
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+
+        .footer-p {
+            background: #060913;
+            border-top: 1px solid var(--line);
+            padding: 55px 0 30px;
+            color: var(--muted);
+        }
+
+        .footer-link {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            padding: 4px 0;
+            transition: color .2s;
+        }
+
+        .footer-link:hover {
+            color: var(--emerald);
+        }
+
+        #paymentModal .nav-tabs {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+            background: rgba(255, 255, 255, 0.04) !important;
+            padding: 8px 8px 0 8px !important;
+            gap: 6px !important;
+            border-radius: 12px 12px 0 0 !important;
+        }
+
+        #paymentModal .nav-tabs .nav-link {
+            border: none !important;
+            border-radius: 10px 10px 0 0 !important;
+            color: #cbd5e1 !important;
+            font-weight: 700 !important;
+            font-size: 0.92rem !important;
+            padding: 12px 16px !important;
+            background: rgba(255, 255, 255, 0.05) !important;
+            transition: all 0.25s ease !important;
+        }
+
+        #paymentModal .nav-tabs .nav-link:hover {
+            color: #ffffff !important;
+            background: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        #paymentModal .nav-tabs .nav-link.active {
+            color: #0f172a !important;
+            background: #22c55e !important;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.45) !important;
+        }
+    </style>
+
+    <!-- SEO, Robots & Open Graph Tags -->
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://sistemasexcel.site/vetpro.html" />
+    <meta property="og:locale" content="es_LA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sistemasexcel.site/vetpro.html" />
+    <meta property="og:title" content="VETPRO Web - Sistema Veterinario Integral en la Nube | Sistemas Excel" />
+    <meta property="og:description"
+        content="Sistema web integral para clínicas veterinarias y pet shops. Citas, historias clínicas, vacunas, hospitalización, grooming, POS y farmacia en la nube." />
+    <meta property="og:image" content="https://sistemasexcel.site/img/logo.jpeg" />
+    <meta property="og:site_name" content="Sistemas Excel" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VETPRO Web - Sistema Veterinario Integral en la Nube | Sistemas Excel" />
+    <meta name="twitter:description"
+        content="Sistema web integral para clínicas veterinarias y pet shops en la nube sin mensualidades." />
+    <meta name="twitter:image" content="https://sistemasexcel.site/img/logo.jpeg" />
+
+    <!-- Datos Estructurados Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "VETPRO Web",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web / Navegador / Google Cloud",
+      "description": "Sistema web integral para clínicas veterinarias y pet shops con citas, historias clínicas, vacunas, hospitalización, grooming, POS y farmacia.",
+      "url": "https://sistemasexcel.site/vetpro.html",
+      "image": "https://sistemasexcel.site/img/logo.jpeg",
+      "offers": {
+        "@type": "Offer",
+        "price": "10.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "120"
+      }
+    }
+    </script>
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <i class="fas fa-cloud text-info me-1"></i> Aplicación Web en tu propio Google Drive · Sin mensualidades
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <a href="https://wa.me/51922784328" target="_blank"><i class="fab fa-whatsapp text-success me-1"></i>
+                    +51 922 784 328</a>
+                <a href="https://www.tiktok.com/@sistemasexcel" target="_blank" aria-label="TikTok"><i
+                        class="fab fa-tiktok"></i></a>
+                <a href="https://www.youtube.com/@SISTEMASEXCEL" target="_blank" aria-label="YouTube"><i
+                        class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="img/logo.jpeg" alt="Logo Sistemas Excel" class="brand-logo">
+                <span class="brand-text">Sistemas<span style="color:var(--emerald);">Excel</span></span>
+            </a>
+            <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navVetCare">
+                <i class="fas fa-bars fs-4"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navVetCare">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#modulos">Módulos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#roles">6 Roles</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#precio">Precio</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="nav-link btn-nav-cta" href="#precio"><i class="fas fa-bolt me-1"></i> Adquirir S/
+                            30</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero-product">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7" data-aos="fade-right">
+                    <div class="hero-badge-p">
+                        <i class="fas fa-paw"></i> VETPRO · WEB APP EN LA NUBE (GOOGLE CLOUD)
+                    </div>
+                    <h1>Sistema Integral para <span class="grad">Clínicas Veterinarias</span></h1>
+                    <p class="lead">
+                        Gestiona citas, historias clínicas, vacunas, hospitalización, grooming, farmacia y punto de
+                        venta (POS) desde cualquier PC, tablet o celular. Tus datos viven seguros en tu propio Google
+                        Drive, <strong>sin pagos mensuales</strong>.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="feature-chip-p"><i class="fas fa-cloud text-info"></i> 100% Web Cloud</span>
+                        <span class="feature-chip-p"><i class="fas fa-user-shield text-success"></i> 6 Roles de
+                            Acceso</span>
+                        <span class="feature-chip-p"><i class="fas fa-notes-medical text-warning"></i> Historia
+                            Clínica</span>
+                        <span class="feature-chip-p"><i class="fas fa-bath text-primary"></i> Grooming &amp; Spa</span>
+                        <span class="feature-chip-p"><i class="fas fa-cash-register text-danger"></i> POS y
+                            Farmacia</span>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3 align-items-center mt-4">
+                        <button type="button"
+                            class="btn btn-warning fw-bold px-4 py-3 rounded-3 border-0 shadow-lg text-dark d-inline-flex align-items-center gap-2"
+                            style="font-size: 1.05rem;" data-bs-toggle="modal" data-bs-target="#paymentModal">
+                            <i class="fas fa-shopping-cart"></i> Adquirir Acceso (S/ 30 / $10 USD)
+                        </button>
+
+                        <a href="https://wa.me/51922784328?text=Hola%20%F0%9F%91%8B%2C%20estoy%20interesado%20en%20el%20sistema%20web%20*VETPRO*%20para%20veterinaria.%20%C2%BFPodr%C3%ADas%20brindarme%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20m%C3%B3dulos%20y%20c%C3%B3mo%20funciona%3F"
+                            target="_blank"
+                            class="btn btn-success fw-bold px-4 py-3 rounded-3 border-0 shadow-lg text-white d-inline-flex align-items-center gap-2"
+                            style="font-size: 1.02rem;"><i class="fab fa-whatsapp fs-5"></i> Consultar por
+                            WhatsApp</a><a href="#galeria" class="btn-ghost-p text-decoration-none">
+                            <i class="fas fa-images text-info"></i> Ver Capturas
+                        </a>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-3 gap-md-4 mt-4 pt-3 small"
+                        style="border-top: 1px solid rgba(255,255,255,0.14); color: #e2e8f0;">
+                        <div><i class="fas fa-check-circle text-success me-1"></i> Pago único de por vida</div>
+                        <div><i class="fas fa-code text-info me-1"></i> Entrega de código fuente completo</div>
+                        <div><i class="fas fa-desktop text-warning me-1"></i> Instalación remota vía AnyDesk</div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="p-4 rounded-4"
+                        style="background: rgba(255,255,255,0.04); border: 1px solid rgba(20,184,166,0.35); box-shadow: 0 25px 60px -15px rgba(20,184,166,0.25);">
+                        <div class="d-flex align-items-center justify-content-between mb-3 pb-3"
+                            style="border-bottom: 1px solid var(--line);">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-success rounded-pill px-3 py-1">v4.0 Cloud</span>
+                                <span class="text-white fw-bold small">VETPRO Web</span>
+                            </div>
+                            <span class="text-info small font-monospace"><i class="fas fa-lock me-1"></i>
+                                Multiusuario</span>
+                        </div>
+                        <ul class="list-unstyled mb-0 d-grid gap-3">
+                            <li class="d-flex align-items-start gap-3">
+                                <i class="fas fa-stethoscope text-info fs-5 mt-1"></i>
+                                <div>
+                                    <strong class="text-white d-block">Atención Clínica Completa</strong>
+                                    <small class="text-white-50">Consultas, recetas médicas, vacunas y
+                                        hospitalización.</small>
+                                </div>
+                            </li>
+                            <li class="d-flex align-items-start gap-3">
+                                <i class="fas fa-cut text-warning fs-5 mt-1"></i>
+                                <div>
+                                    <strong class="text-white d-block">Módulo de Baño y Grooming</strong>
+                                    <small class="text-white-50">Control de turnos, servicios de spa y
+                                        seguimiento.</small>
+                                </div>
+                            </li>
+                            <li class="d-flex align-items-start gap-3">
+                                <i class="fas fa-pills text-success fs-5 mt-1"></i>
+                                <div>
+                                    <strong class="text-white d-block">Farmacia, Compras y POS</strong>
+                                    <small class="text-white-50">Ventas rápidas, caja diaria, stock y
+                                        proveedores.</small>
+                                </div>
+                            </li>
+                            <li class="d-flex align-items-start gap-3">
+                                <i class="fas fa-cloud-upload-alt text-primary fs-5 mt-1"></i>
+                                <div>
+                                    <strong class="text-white d-block">Respaldos en Google Drive</strong>
+                                    <small class="text-white-50">17 hojas estructuradas + copias de seguridad
+                                        automáticas.</small>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Banner Nube -->
+        <div style="background: rgba(20, 184, 166, 0.08); border-bottom: 1px solid rgba(20, 184, 166, 0.2);"
+            class="py-3">
+            <div class="container text-center">
+                <span class="text-white fw-semibold" style="font-size: 0.95rem;">
+                    <i class="fas fa-globe me-2 text-info fs-5"></i>
+                    <strong>Acceso Multiplataforma:</strong> Funciona en <strong style="color:#5eead4;">Windows, Mac,
+                        Tablet y Celular</strong> desde cualquier navegador web usando tu cuenta de Google.
+                </span>
+            </div>
+        </div>
+
+        <!-- Módulos -->
+        <section id="modulos" class="sec">
+            <div class="container">
+                <div class="sec-head text-center" data-aos="fade-up">
+                    <span class="tag">&gt; ARQUITECTURA MODULAR</span>
+                    <h2>Todo lo que tu Veterinaria necesita en <span style="color:#5eead4;">un solo lugar</span></h2>
+                    <p class="mx-auto text-white-50 mt-2" style="max-width: 650px;">
+                        Diseñado para digitalizar desde pequeños consultorios hasta clínicas veterinarias con múltiples
+                        áreas.
+                    </p>
+                </div>
+
+                <div class="row g-4" data-aos="fade-up">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="module-card">
+                            <div class="module-icon" style="background: rgba(20,184,166,0.15); color: #5eead4;"><i
+                                    class="fas fa-calendar-check"></i></div>
+                            <h5 class="fw-bold mb-2">Agenda y Citas</h5>
+                            <p class="text-white-50 small mb-0">Programa citas médicas y de grooming, evita cruces de
+                                horarios y lleva control de asistencia.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="module-card">
+                            <div class="module-icon" style="background: rgba(34,197,94,0.15); color: #4ade80;"><i
+                                    class="fas fa-paw"></i></div>
+                            <h5 class="fw-bold mb-2">Mascotas y Propietarios</h5>
+                            <p class="text-white-50 small mb-0">Fichas completas de cada paciente (especie, raza, peso,
+                                alergias) vinculadas a su dueño.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="module-card">
+                            <div class="module-icon" style="background: rgba(59,130,246,0.15); color: #60a5fa;"><i
+                                    class="fas fa-file-medical"></i></div>
+                            <h5 class="fw-bold mb-2">Consultas, Recetas y Vacunas</h5>
+                            <p class="text-white-50 small mb-0">Historial clínico detallado, emisión de recetas
+                                imprimibles y calendario de vacunación.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="module-card">
+                            <div class="module-icon" style="background: rgba(245,158,11,0.15); color: #fbbf24;"><i
+                                    class="fas fa-procedures"></i></div>
+                            <h5 class="fw-bold mb-2">Hospitalización</h5>
+                            <p class="text-white-50 small mb-0">Seguimiento de pacientes internados, evolución clínica,
+                                medicación y control de altas.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="module-card">
+                            <div class="module-icon" style="background: rgba(168,85,247,0.15); color: #c084fc;"><i
+                                    class="fas fa-bath"></i></div>
+                            <h5 class="fw-bold mb-2">Grooming y Spa</h5>
+                            <p class="text-white-50 small mb-0">Módulo dedicado para baños, cortes y estética
+                                canina/felina con asignación al Groomer.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="module-card">
+                            <div class="module-icon" style="background: rgba(239,68,68,0.15); color: #f87171;"><i
+                                    class="fas fa-cash-register"></i></div>
+                            <h5 class="fw-bold mb-2">POS, Farmacia y Caja</h5>
+                            <p class="text-white-50 small mb-0">Punto de venta integrado con inventario de farmacia,
+                                compras, proveedores y cierre de caja.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roles -->
+        <section id="roles" class="sec"
+            style="background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+            <div class="container">
+                <div class="sec-head text-center" data-aos="fade-up">
+                    <span class="tag">&gt; CONTROL DE ACCESO Y SEGURIDAD</span>
+                    <h2>6 Roles de Usuario <span style="color:#4ade80;">Integrados</span></h2>
+                    <p class="mx-auto text-white-50 mt-2" style="max-width: 640px;">
+                        Cada miembro de tu equipo accede únicamente a los módulos que le corresponden, con registro en
+                        Bitácora.
+                    </p>
+                </div>
+
+                <div class="row g-3" data-aos="fade-up">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 h-100"
+                            style="background: rgba(255,255,255,0.03); border: 1px solid var(--line);">
+                            <h6 class="fw-bold text-white mb-1"><i
+                                    class="fas fa-crown text-warning me-2"></i>Administrador</h6>
+                            <p class="small text-white-50 mb-0">Acceso total, respaldos en Drive, reseteo, bitácora y
+                                configuración general.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 h-100"
+                            style="background: rgba(255,255,255,0.03); border: 1px solid var(--line);">
+                            <h6 class="fw-bold text-white mb-1"><i class="fas fa-user-md text-info me-2"></i>Médico
+                                Veterinario</h6>
+                            <p class="small text-white-50 mb-0">Citas, mascotas, consultas/recetas, vacunas,
+                                hospitalización, POS y farmacia.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 h-100"
+                            style="background: rgba(255,255,255,0.03); border: 1px solid var(--line);">
+                            <h6 class="fw-bold text-white mb-1"><i
+                                    class="fas fa-concierge-bell text-success me-2"></i>Recepcionista / Caja</h6>
+                            <p class="small text-white-50 mb-0">Citas, mascotas, vacunas, grooming, POS, farmacia, caja
+                                y reportes.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 h-100"
+                            style="background: rgba(255,255,255,0.03); border: 1px solid var(--line);">
+                            <h6 class="fw-bold text-white mb-1"><i class="fas fa-cut text-primary me-2"></i>Groomer /
+                                Spa</h6>
+                            <p class="small text-white-50 mb-0">Acceso enfocado a citas, mascotas y gestión de baño y
+                                grooming.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 h-100"
+                            style="background: rgba(255,255,255,0.03); border: 1px solid var(--line);">
+                            <h6 class="fw-bold text-white mb-1"><i class="fas fa-boxes text-warning me-2"></i>Almacén /
+                                Farmacia</h6>
+                            <p class="small text-white-50 mb-0">Control de farmacia, inventario, compras a proveedores y
+                                stock.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded-3 h-100"
+                            style="background: rgba(255,255,255,0.03); border: 1px solid var(--line);">
+                            <h6 class="fw-bold text-white mb-1"><i
+                                    class="fas fa-clipboard-check text-danger me-2"></i>Supervisor</h6>
+                            <p class="small text-white-50 mb-0">Supervisión de gestión clínica, farmacia, movimientos de
+                                caja y reportes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galería de Capturas -->
+        <section id="galeria" class="sec">
+            <div class="container">
+                <div class="sec-head text-center" data-aos="fade-up">
+                    <span class="tag">&gt; CAPTURAS REALES DEL SISTEMA</span>
+                    <h2>Explora <span style="color:#5eead4;">VETPRO Web</span> por dentro</h2>
+                    <p class="mx-auto text-white-50 mt-2" style="max-width: 620px;">
+                        Haz clic en cualquier imagen para ampliarla y ver la interfaz moderna diseñada para clínicas
+                        veterinarias.
+                    </p>
+                </div>
+                <div class="row g-4 justify-content-center" data-aos="fade-up">
+                    <div class="col-md-6 col-lg-4">
+                        <a href="web_vet_img/1.png" class="glightbox d-block rounded-4 overflow-hidden border"
+                            style="border-color: rgba(20,184,166,0.3) !important;" data-gallery="vetcare-gallery">
+                            <img src="web_vet_img/1.png" alt="VETPRO Web - Pantalla Principal" class="img-fluid w-100"
+                                style="aspect-ratio: 16/10; object-fit: cover;">
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <a href="web_vet_img/2.png" class="glightbox d-block rounded-4 overflow-hidden border"
+                            style="border-color: rgba(20,184,166,0.3) !important;" data-gallery="vetcare-gallery">
+                            <img src="web_vet_img/2.png" alt="VETPRO Web - Módulos Clínicos" class="img-fluid w-100"
+                                style="aspect-ratio: 16/10; object-fit: cover;">
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <a href="web_vet_img/3.png" class="glightbox d-block rounded-4 overflow-hidden border"
+                            style="border-color: rgba(20,184,166,0.3) !important;" data-gallery="vetcare-gallery">
+                            <img src="web_vet_img/3.png" alt="VETPRO Web - Gestión de Pacientes" class="img-fluid w-100"
+                                style="aspect-ratio: 16/10; object-fit: cover;">
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <a href="web_vet_img/4.png" class="glightbox d-block rounded-4 overflow-hidden border"
+                            style="border-color: rgba(20,184,166,0.3) !important;" data-gallery="vetcare-gallery">
+                            <img src="web_vet_img/4.png" alt="VETPRO Web - Control y Agenda" class="img-fluid w-100"
+                                style="aspect-ratio: 16/10; object-fit: cover;">
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <a href="web_vet_img/5.png" class="glightbox d-block rounded-4 overflow-hidden border"
+                            style="border-color: rgba(20,184,166,0.3) !important;" data-gallery="vetcare-gallery">
+                            <img src="web_vet_img/5.png" alt="VETPRO Web - Reportes y POS" class="img-fluid w-100"
+                                style="aspect-ratio: 16/10; object-fit: cover;">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Precio -->
+        <section id="precio" class="sec" style="background: var(--bg2); border-top: 1px solid var(--line);">
+            <div class="container">
+                <div class="sec-head text-center" data-aos="fade-up">
+                    <span class="tag">&gt; ACCESO PERMANENTE</span>
+                    <h2>Pago Único, <span style="color:#4ade80;">Sin Mensualidades</span></h2>
+                    <p class="mx-auto text-white-50 mt-2" style="max-width: 580px;">
+                        Adquiere el código completo e instálalo en tu propio Google Drive para tener el control total de
+                        tus datos.
+                    </p>
+                </div>
+
+                <div class="row justify-content-center" data-aos="fade-up">
+                    <div class="col-lg-6 col-md-8">
+                        <div class="pricing-card-p text-center">
+                            <span class="badge bg-success mb-3 px-3 py-2 rounded-pill">VERSIÓN COMPLETA 4.0</span>
+                            <h3 class="fw-bold mb-2">VETPRO Web</h3>
+                            <p class="text-white-50 small mb-4">Código fuente Google Apps Script + Base de datos Google
+                                Sheets</p>
+
+                            <div class="d-flex justify-content-center align-items-baseline gap-2 mb-2">
+                                <span class="fs-4 text-white-50 fw-bold">S/</span>
+                                <span class="price-val">30</span>
+                                <span class="fs-5 text-white-50 ms-2">| $10 USD</span>
+                            </div>
+                            <p class="small text-success fw-semibold mb-4">Pago único · Sin renovaciones</p>
+
+                            <ul class="pricing-list text-start">
+                                <li><i class="fas fa-check-circle text-success"></i> Código fuente completo </li>
+                                <li><i class="fas fa-check-circle text-success"></i> 17 hojas de base de datos
+                                    automáticas en Google Sheets</li>
+                                <li><i class="fas fa-check-circle text-success"></i> 6 roles de usuario y bitácora de
+                                    auditoría</li>
+
+                                <li><i class="fas fa-check-circle text-success"></i> Respaldos automáticos en tu carpeta
+                                    de Google Drive</li>
+                            </ul>
+
+                            <button type="button" class="btn btn-success btn-lg w-100 fw-bold py-3 rounded-3 shadow-lg"
+                                data-bs-toggle="modal" data-bs-target="#paymentModal">
+                                <i class="fas fa-shopping-cart me-2"></i> Adquirir Ahora (S/ 30 / $10 USD)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+        <!-- Footer -->
+    <footer class="ix-footer">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-lg-4 mb-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <img src="img/logo.jpeg" alt="Logo Sistemas Excel"
+                            style="height:36px; width:36px; object-fit:cover; border-radius:8px; box-shadow:0 0 0 2px rgba(34,197,94,.4);">
+                        <span class="text-white fw-bold"
+                            style="font-family:'Sora',sans-serif; letter-spacing:-.02em;">SISTEMAS <span
+                                style="color:var(--emerald);">EXCEL</span></span>
+                    </div>
+                    <p>Soluciones tecnológicas accesibles para transformar el flujo de trabajo de emprendedores en toda
+                        Latinoamérica.</p>
+                    <p class="mt-4 mb-0 small">© 2026 Copyright: <a href="https://sistemasexcel.site"
+                            class="text-white text-decoration-none">https://sistemasexcel.site</a></p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h6>NUESTROS SISTEMAS</h6>
+                    <a href="ventas.html" class="footer-link">Ventas e Inventario</a>
+                    <a href="cotizaciones.html" class="footer-link">Sistema de Cotizaciones</a>
+                    <a href="botica.html" class="footer-link">BoticaPro EX 13.5</a>
+                    <a href="veterinaria.html" class="footer-link">VET-SYSTEM PRO</a>
+                    <a href="sistemasweb.html" class="footer-link">Sistemas Web</a>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h6>NAVEGACIÓN</h6>
+                    <a href="index.html" class="footer-link">Inicio</a>
+                    <a href="#novedades" class="footer-link">Novedades</a>
+                    <a href="#video-tutorial" class="footer-link">Video Habilitar</a>
+                    <a href="#galeria" class="footer-link">Módulos</a>
+                    <a href="#precio" class="footer-link">Precios</a>
+                </div>
+                <div class="col-lg-4 col-md-4 mb-4">
+                    <h6>CONTACTO DE SOPORTE</h6>
+                    <p class="mb-2"><i class="fas fa-phone text-success me-2"></i> +51 922 784 328</p>
+                    <p class="mb-3"><i class="fas fa-desktop text-success me-2"></i> Asistencia remota de instalación
+                        para PC / Laptop</p>
+                    <div class="social-icons">
+                        <a href="https://www.youtube.com/@SISTEMASEXCEL" target="_blank" aria-label="YouTube"><i
+                                class="fab fa-youtube"></i></a>
+                        <a href="https://www.facebook.com/mksistemas27" target="_blank" aria-label="Facebook"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.tiktok.com/@sistemasexcel" target="_blank" aria-label="TikTok"><i
+                                class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Pagos -->
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true"
+        style="z-index: 1060;">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content"
+                style="background:#0f172a !important; color:#ffffff !important; border-radius:20px; border:1px solid rgba(255,255,255,0.15) !important;">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title text-white fw-bold" id="paymentModalLabel">Elige tu método de pago</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0 mt-3">
+                    <ul class="nav nav-tabs nav-justified" id="paymentTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="peru-tab" data-bs-toggle="tab"
+                                data-bs-target="#peru-content" type="button" role="tab" aria-controls="peru-content"
+                                aria-selected="true">
+                                <img src="https://flagcdn.com/w20/pe.png" alt="Perú" class="me-2">Pago Nacional (Perú)
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="card-tab" data-bs-toggle="tab" data-bs-target="#card-content"
+                                type="button" role="tab" aria-controls="card-content" aria-selected="false">
+                                <i class="fas fa-credit-card me-2"></i>Pago con Tarjeta
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-4" id="paymentTabsContent">
+                        <div class="tab-pane fade show active" id="peru-content" role="tabpanel"
+                            aria-labelledby="peru-tab">
+                            <div class="text-white">
+                                <h4 class="mb-3 text-center fw-bold">Pago con Yape / Plin (Perú)</h4>
+                                <p class="text-center text-white">Realiza el pago y envía el comprobante por WhatsApp
+                                    para recibir tu paquete completo de inmediato.</p>
+                                <div class="row align-items-center mt-4">
+                                    <div class="col-lg-6 text-center">
+                                        <img src="img/YAPE-.webp" alt="QR Yape Plin" class="img-fluid rounded shadow-sm"
+                                            style="max-width: 230px;">
+                                    </div>
+                                    <div class="col-lg-6 mt-3 mt-lg-0">
+                                        <div class="border p-4 rounded-3 text-center"
+                                            style="background:rgba(255,255,255,0.03); border-color:var(--line) !important;">
+                                            <p class="display-6 fw-bold mb-2" style="color:var(--emerald);">S/30.00</p>
+                                            <h6 class="fw-bold text-white">Yape / Plin</h6>
+                                            <p class="mb-1 text-white"><strong>Titular:</strong> JOEL V.</p>
+                                            <p class="mb-0 text-white"><strong>Número:</strong> 931301498</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="https://wa.me/51922784328?text=Hola%2C%20acabo%20de%20realizar%20el%20pago%20de%20S/30%20por%20Yape/Plin%20para%20VETPRO%20Web."
+                                    target="_blank"
+                                    class="btn btn-success text-center mt-4 d-block text-decoration-none fw-bold py-3">
+                                    <i class="fab fa-whatsapp me-2"></i> Enviar comprobante Yape/Plin por WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="card-content" role="tabpanel" aria-labelledby="card-tab">
+                            <div class="text-center text-white">
+                                <h4 class="mb-3 fw-bold">Pago Internacional ($10 USD)</h4>
+                                <p class="text-white">Escríbenos por WhatsApp para enviarte el enlace directo de pago
+                                    con tarjeta o PayPal.</p>
+                                <div class="my-3">
+                                    <i class="fab fa-cc-visa fa-3x mx-2 text-primary"></i>
+                                    <i class="fab fa-cc-mastercard fa-3x mx-2 text-danger"></i>
+                                    <i class="fab fa-cc-amex fa-3x mx-2 text-info"></i>
+                                </div>
+                                <a href="https://wa.me/51922784328?text=Hola%2C%20deseo%20adquirir%20VETPRO%20Web%20(%2410%20USD)%20por%20enlace%20de%20pago."
+                                    target="_blank" class="btn btn-lg w-100 text-white fw-bold mb-3 shadow-sm py-3"
+                                    style="background: linear-gradient(135deg, #2563eb, #1d4ed8); border-radius: 12px;">
+                                    <i class="fab fa-whatsapp me-2"></i> Solicitar enlace de pago ($10 USD)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+    <script>
+        AOS.init({ duration: 750, once: true });
+        GLightbox({ selector: '.glightbox' });
+    </script>
+</body>
+
+</html>
