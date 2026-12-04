@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogisPro Web - Sistema de Gestión de Almacenes en la Nube | Sistemas Excel</title>
+    <meta name="description"
+        content="LogisPro es el sistema web integral para control de almacenes, inventarios, entradas, salidas, kardex y proveedores en la nube sin mensualidades.">
+    <link rel="icon" type="image/jpeg" href="img/logo.jpeg">
+    <link rel="apple-touch-icon" href="img/logo.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+    <!-- SEO, Robots & Open Graph Tags -->
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://sistemasexcel.site/logispro.html" />
+    <meta property="og:locale" content="es_LA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sistemasexcel.site/logispro.html" />
+    <meta property="og:title" content="LogisPro Web - Sistema de Gestión de Almacenes en la Nube | Sistemas Excel" />
+    <meta property="og:description" content="Sistema web integral para control de almacenes, inventarios, entradas, salidas, kardex y proveedores en la nube sin mensualidades." />
+    <meta property="og:image" content="https://sistemasexcel.site/img/logo.jpeg" />
+    <meta property="og:site_name" content="Sistemas Excel" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "LogisPro Web",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web / Navegador / Google Cloud",
+      "description": "Sistema web integral para gestión de almacenes, inventarios, entradas, salidas, kardex y proveedores.",
+      "url": "https://sistemasexcel.site/logispro.html",
+      "image": "https://sistemasexcel.site/img/logo.jpeg",
+      "offers": {
+        "@type": "Offer",
+        "price": "10.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "120"
+      }
+    }
+    </script>
+
+    <style>
+        :root {
+            --bg: #0a0f1e;
+            --bg2: #0d1424;
+            --panel: rgba(255, 255, 255, 0.04);
+            --line: rgba(255, 255, 255, 0.09);
+            --green: #22c55e;
+            --green2: #16a34a;
+            --emerald: #4ade80;
+            --blue: #3b82f6;
+            --blue-soft: rgba(59, 130, 246, 0.14);
+            --text: #cbd5e1;
+            --muted: #8b9bb4;
+            --white: #ffffff;
+            --radius: 16px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--white);
+            letter-spacing: -0.02em;
+        }
+        a { color: inherit; text-decoration: none; }
+        .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Top bar */
+        .top-bar {
+            background: #060913;
+            border-bottom: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.85rem;
+            padding: 8px 0;
+        }
+        .top-bar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .top-bar-links { display: flex; align-items: center; gap: 16px; }
+        .top-bar a:hover { color: var(--emerald); }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 15, 30, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--line);
+            padding: 12px 0;
+        }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand img { height: 42px; width: 42px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); }
+        .brand-text { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.25rem; color: #fff; }
+        .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+        .nav-links a {
+            color: #cbd5e1;
+            font-weight: 500;
+            font-size: 0.94rem;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: background .2s, color .2s;
+        }
+        .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+        .btn-nav-cta {
+            background: linear-gradient(135deg, var(--green), var(--green2));
+            color: #05130a !important;
+            font-weight: 700 !important;
+            padding: 9px 18px !important;
+            border-radius: 10px !important;
+        }
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--line);
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Hero con escena animada de almacén y carrito */
+        .hero {
+            position: relative;
+            padding: 84px 0 96px;
+            background:
+                radial-gradient(900px 500px at 85% 15%, rgba(59, 130, 246, 0.16), transparent 60%),
+                radial-gradient(800px 450px at 10% 80%, rgba(34, 197, 94, 0.14), transparent 60%),
+                linear-gradient(180deg, #070b17 0%, #0a0f1e 100%);
+            border-bottom: 1px solid var(--line);
+            overflow: hidden;
+        }
+
+        /* Escena animada de fondo (Almacén + Carrito en movimiento) */
+        .warehouse-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            opacity: 0.28;
+        }
+        .rack-silhouette {
+            position: absolute;
+            bottom: 36px;
+            width: 140px;
+            height: 110px;
+            border: 2px solid rgba(96, 165, 250, 0.35);
+            border-bottom: none;
+            border-radius: 6px 6px 0 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent 32px,
+                rgba(96, 165, 250, 0.25) 32px,
+                rgba(96, 165, 250, 0.25) 35px
+            );
+        }
+        .rack-1 { left: 6%; }
+        .rack-2 { right: 8%; height: 130px; }
+        .floating-box {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border: 2px solid rgba(74, 222, 128, 0.45);
+            background: rgba(34, 197, 94, 0.08);
+            border-radius: 5px;
+            animation: floatBox 6s ease-in-out infinite;
+        }
+        .box-a { top: 20%; left: 14%; animation-delay: 0s; }
+        .box-b { top: 32%; right: 18%; animation-delay: 1.8s; }
+        .box-c { top: 16%; left: 52%; animation-delay: 3.1s; }
+
+        .moving-cart {
+            position: absolute;
+            bottom: 10px;
+            left: -140px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #60a5fa;
+            animation: driveCart 16s linear infinite;
+        }
+        .road-line {
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: repeating-linear-gradient(to right, rgba(96,165,250,0.4) 0 18px, transparent 18px 34px);
+        }
+
+        @keyframes driveCart {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 220px)); }
+        }
+        @keyframes floatBox {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(6deg); }
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 44px;
+            align-items: center;
+        }
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--blue-soft);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            color: #93c5fd;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        .hero h1 { font-size: clamp(2rem, 4vw, 3.15rem); font-weight: 800; line-height: 1.14; margin-bottom: 16px; }
+        .hero h1 .grad {
+            background: linear-gradient(135deg, #60a5fa 0%, #4ade80 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p.lead { color: #cbd5e1; font-size: 1.05rem; margin-bottom: 24px; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--line);
+            padding: 7px 13px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+        }
+
+        .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            border: none;
+            cursor: pointer;
+            transition: transform .2s, box-shadow .2s, background .2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-amber { background: #f59e0b; color: #0b1120; box-shadow: 0 12px 28px -10px rgba(245, 158, 11, 0.55); }
+        .btn-wsp { background: #16a34a; color: #fff; box-shadow: 0 12px 28px -10px rgba(22, 163, 74, 0.55); }
+        .btn-ghost { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.16); color: #fff; }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            font-size: 0.86rem;
+            color: #e2e8f0;
+        }
+        .hero-meta span { display: inline-flex; align-items: center; gap: 7px; }
+
+        /* Escena logística animada en Hero */
+        .logistics-card {
+            background: linear-gradient(180deg, rgba(30, 58, 138, 0.35) 0%, rgba(15, 23, 42, 0.85) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 24px 60px -15px rgba(59, 130, 246, 0.25);
+        }
+        .scene-stage {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: rgba(15, 23, 42, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .scene-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .truck-anim {
+            animation: truckDrive 6s ease-in-out infinite;
+        }
+        @keyframes truckDrive {
+            0% { transform: translateX(-20px); opacity: 0.9; }
+            50% { transform: translateX(48px); opacity: 1; }
+            100% { transform: translateX(-20px); opacity: 0.9; }
+        }
+        .forklift-anim {
+            animation: forkliftBob 3.5s ease-in-out infinite;
+        }
+        @keyframes forkliftBob {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(-8px); }
+        }
+        .kpi-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .kpi-mini {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+        .kpi-mini strong { display: block; color: #fff; font-size: 1.05rem; font-family: 'Poppins', sans-serif; }
+        .kpi-mini small { color: var(--muted); font-size: 0.74rem; }
+
+        /* Banner Nube */
+        .cloud-banner {
+            background: rgba(59, 130, 246, 0.08);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 14px 0;
+            text-align: center;
+            font-size: 0.94rem;
+            color: #fff;
+        }
+
+        /* Secciones */
+        .sec { padding: 76px 0; }
+        .sec-alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .sec-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+        .sec-head .tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #93c5fd;
+            background: var(--blue-soft);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        .sec-head h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; margin-bottom: 10px; }
+        .sec-head p { color: var(--muted); }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+        .module-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 24px;
+            transition: transform .25s, border-color .25s, background .25s;
+        }
+        .module-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59, 130, 246, 0.45);
+            background: rgba(255,255,255,0.06);
+        }
+        .module-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+        .module-card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+        .module-card p { font-size: 0.9rem; color: var(--muted); }
+
+        /* Precio */
+        .pricing-wrap { max-width: 560px; margin: 0 auto; }
+        .pricing-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            border-radius: 24px;
+            padding: 36px 32px;
+            text-align: center;
+            box-shadow: 0 24px 60px -20px rgba(59, 130, 246, 0.25);
+        }
+        .price-val { font-family: 'Poppins', sans-serif; font-size: 3.1rem; font-weight: 800; color: #fff; line-height: 1; }
+        .pricing-list { list-style: none; text-align: left; margin: 24px 0; display: grid; gap: 10px; }
+        .pricing-list li { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; color: #e2e8f0; }
+
+        /* Footer consistente */
+        .ix-footer {
+            background: #060913;
+            border-top: 1px solid var(--line);
+            padding: 56px 0 32px;
+            color: var(--muted);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+            gap: 32px;
+        }
+        .ix-footer h6 { color: #fff; font-size: 0.85rem; letter-spacing: 0.05em; margin-bottom: 14px; }
+        .footer-link { display: block; color: #94a3b8; padding: 4px 0; font-size: 0.92rem; transition: color .2s; }
+        .footer-link:hover { color: var(--emerald); }
+        .social-icons { display: flex; gap: 10px; margin-top: 12px; }
+        .social-icons a {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: rgba(255,255,255,0.06); border: 1px solid var(--line);
+            display: inline-flex; align-items: center; justify-content: center; color: #cbd5e1;
+        }
+        .social-icons a:hover { background: var(--green); color: #05130a; }
+
+        /* Modal JS puro */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 1050;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: #0f172a;
+            color: #fff;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.16);
+            width: 100%;
+            max-width: 720px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--line);
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .modal-tabs { display: grid; grid-template-columns: 1fr 1fr; background: rgba(255,255,255,0.04); }
+        .tab-btn {
+            padding: 13px;
+            border: none;
+            background: transparent;
+            color: #cbd5e1;
+            font-weight: 700;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-btn.active { background: var(--green); color: #05130a; }
+        .tab-panel { display: none; padding: 26px; }
+        .tab-panel.active { display: block; }
+        .yape-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; margin: 20px 0; }
+
+        @media (max-width: 960px) {
+            .hero-grid, .modules-grid, .footer-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: #0a0f1e; padding: 16px; border-bottom: 1px solid var(--line); }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: inline-flex; }
+            .yape-grid { grid-template-columns: 1fr; text-align: center; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div>Aplicación Web en tu propio Google Drive · Sin mensualidades</div>
+            <div class="top-bar-links">
+                <a href="https://wa.me/51922784328" target="_blank">+51 922 784 328</a>
+                <a href="https://www.tiktok.com/@sistemasexcel" target="_blank">TikTok</a>
+                <a href="https://www.youtube.com/@SISTEMASEXCEL" target="_blank">YouTube</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html">
+                <img src="img/logo.jpeg" alt="Logo Sistemas Excel">
+                <span class="brand-text">Sistemas<span style="color:var(--emerald);">Excel</span></span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menú">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 6h18M3 12h18M3 18h18" />
+                </svg>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="#modulos">Módulos</a></li>
+                <li><a href="#galeria">Capturas</a></li>
+                <li><a href="#precio">Precio</a></li>
+                <li><a href="#precio" class="btn-nav-cta">Adquirir S/ 30</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero con animación de almacén y carrito -->
+    <header class="hero">
+        <div class="warehouse-bg" aria-hidden="true">
+            <div class="rack-silhouette rack-1"></div>
+            <div class="rack-silhouette rack-2"></div>
+            <div class="floating-box box-a"></div>
+            <div class="floating-box box-b"></div>
+            <div class="floating-box box-c"></div>
+            <div class="road-line"></div>
+            <div class="moving-cart">
+                <!-- SVG Carrito / Montacargas de almacén -->
+                <svg width="68" height="44" viewBox="0 0 68 44" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="6" y="10" width="24" height="18" rx="3" fill="rgba(59,130,246,0.2)" />
+                    <rect x="30" y="16" width="22" height="12" rx="3" fill="rgba(74,222,128,0.2)" />
+                    <path d="M52 24h8v-14" />
+                    <circle cx="18" cy="34" r="5" fill="#0a0f1e" />
+                    <circle cx="44" cy="34" r="5" fill="#0a0f1e" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="container hero-grid">
+            <div>
+                <div class="badge-pill">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    </svg>
+                    LOGISPRO WEB · GESTIÓN DE ALMACENES EN LA NUBE
+                </div>
+                <h1>Control Total de <span class="grad">Almacenes e Inventarios</span></h1>
+                <p class="lead">
+                    Administra entradas, salidas, kardex, stock mínimo, proveedores y reportes desde cualquier PC, tablet o celular. Tus datos viven seguros en tu propio Google Drive, <strong>sin pagos mensuales</strong>.
+                </p>
+
+                <div class="chips">
+                    <span class="chip">100% Web Cloud</span>
+                    <span class="chip">Control de Stock</span>
+                    <span class="chip">Entradas y Salidas</span>
+                    <span class="chip">Kardex Automático</span>
+                    <span class="chip">Proveedores</span>
+                </div>
+
+                <div class="cta-row">
+                    <button type="button" class="btn btn-amber" id="openPayHero">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                        </svg>
+                        Adquirir Acceso (S/ 30 / $10 USD)
+                    </button>
+
+                    <a href="https://wa.me/51922784328?text=Hola%20%F0%9F%91%8B%2C%20estoy%20interesado%20en%20el%20sistema%20web%20*LogisPro*%20para%20gesti%C3%B3n%20de%20almacenes.%20%C2%BFPodr%C3%ADas%20brindarme%20m%C3%A1s%20informaci%C3%B3n%3F"
+                        target="_blank" class="btn btn-wsp">
+                        Consultar por WhatsApp
+                    </a>
+                </div>
+
+                <div class="hero-meta" style="gap: 12px;">
+                    <span style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); padding: 7px 14px; border-radius: 999px; font-weight: 600; color: #e2e8f0;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        Pago único de por vida
+                    </span>
+                    <span style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); padding: 7px 14px; border-radius: 999px; font-weight: 600; color: #e2e8f0;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.3"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        Entrega de código fuente completo
+                    </span>
+                    <span style="background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); padding: 7px 14px; border-radius: 999px; font-weight: 600; color: #e2e8f0;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.3"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        Instalación remota vía AnyDesk
+                    </span>
+                </div>
+            </div>
+
+            <!-- Escena animada Almacén Central -> Sucursal Destino -->
+            <div class="logistics-card">
+                <div class="scene-stage">
+                    <svg class="scene-svg" viewBox="0 0 560 240" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Carretera -->
+                        <rect x="16" y="196" width="528" height="28" rx="10" fill="#1e293b" />
+                        <line x1="28" y1="210" x2="532" y2="210" stroke="#475569" stroke-width="2.5" stroke-dasharray="10 10" />
+
+                        <!-- Almacén Central (Izquierda) -->
+                        <g>
+                            <polygon points="24,80 86,44 148,80" fill="rgba(148,163,184,0.18)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+                            <rect x="28" y="80" width="116" height="116" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+                            <rect x="38" y="62" width="96" height="18" rx="4" fill="rgba(15,23,42,0.75)" />
+                            <text x="86" y="74" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700" font-family="Poppins, sans-serif">ALMACÉN CENTRAL</text>
+                            <!-- Puerta almacén -->
+                            <rect x="44" y="106" width="66" height="90" rx="3" fill="#334155" />
+                            <!-- Cajas -->
+                            <rect x="50" y="164" width="22" height="22" rx="2" fill="#f59e0b" />
+                            <rect x="76" y="164" width="22" height="22" rx="2" fill="#93c5fd" />
+                            <rect x="62" y="140" width="22" height="22" rx="2" fill="#34d399" />
+                            <!-- Operario -->
+                            <circle cx="130" cy="145" r="7" fill="#fde047" />
+                            <rect x="124" y="153" width="12" height="18" rx="3" fill="#f97316" />
+                            <rect x="125" y="171" width="4" height="16" fill="#0f172a" />
+                            <rect x="131" y="171" width="4" height="16" fill="#0f172a" />
+                            <rect x="138" y="154" width="14" height="12" rx="2" fill="#fbbf24" />
+                        </g>
+
+                        <!-- Camión en movimiento (Centro) -->
+                        <g class="truck-anim">
+                            <!-- Caja del camión -->
+                            <rect x="195" y="132" width="84" height="50" rx="5" fill="#f8fafc" />
+                            <!-- Cajas dentro -->
+                            <rect x="202" y="156" width="20" height="20" rx="2" fill="#fbbf24" />
+                            <rect x="225" y="156" width="20" height="20" rx="2" fill="#34d399" />
+                            <rect x="248" y="156" width="20" height="20" rx="2" fill="#60a5fa" />
+                            <rect x="214" y="135" width="18" height="18" rx="2" fill="#f59e0b" />
+                            <!-- Cabina -->
+                            <path d="M282 146 H305 L316 164 V182 H282 Z" fill="#2563eb" />
+                            <polygon points="287,151 302,151 310,163 287,163" fill="#bae6fd" />
+                            <!-- Ruedas -->
+                            <circle cx="218" cy="186" r="10" fill="#0f172a" stroke="#e2e8f0" stroke-width="3" />
+                            <circle cx="298" cy="186" r="10" fill="#0f172a" stroke="#e2e8f0" stroke-width="3" />
+                        </g>
+
+                        <!-- Sucursal Destino (Derecha) -->
+                        <g>
+                            <polygon points="410,80 472,44 534,80" fill="rgba(20,184,166,0.22)" stroke="rgba(94,234,212,0.55)" stroke-width="1.5" />
+                            <rect x="414" y="80" width="116" height="116" rx="4" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+                            <rect x="424" y="62" width="96" height="18" rx="4" fill="rgba(15,23,42,0.75)" />
+                            <text x="472" y="74" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700" font-family="Poppins, sans-serif">SUCURSAL DESTINO</text>
+                            <!-- Estante -->
+                            <rect x="466" y="108" width="54" height="84" rx="3" fill="#334155" />
+                            <rect x="472" y="114" width="18" height="18" rx="2" fill="#34d399" />
+                            <rect x="495" y="114" width="18" height="18" rx="2" fill="#fbbf24" />
+                            <rect x="472" y="144" width="18" height="18" rx="2" fill="#93c5fd" />
+                            <rect x="495" y="144" width="18" height="18" rx="2" fill="#34d399" />
+                            <!-- Montacargas -->
+                            <g class="forklift-anim">
+                                <rect x="430" y="164" width="26" height="20" rx="4" fill="#f59e0b" />
+                                <rect x="424" y="144" width="4" height="40" fill="#1e293b" />
+                                <rect x="410" y="176" width="14" height="4" fill="#fbbf24" />
+                                <rect x="408" y="156" width="16" height="18" rx="2" fill="#34d399" />
+                                <circle cx="436" cy="186" r="6" fill="#0f172a" stroke="#e2e8f0" stroke-width="2" />
+                                <circle cx="452" cy="186" r="6" fill="#0f172a" stroke="#e2e8f0" stroke-width="2" />
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+                <div class="kpi-mini-grid">
+                    <div class="kpi-mini"><strong>1,248</strong><small>Productos</small></div>
+                    <div class="kpi-mini"><strong style="color:#4ade80;">+340</strong><small>Entradas</small></div>
+                    <div class="kpi-mini"><strong style="color:#60a5fa;">-215</strong><small>Salidas</small></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="cloud-banner">
+        <div class="container">
+            <strong>Acceso Multiplataforma:</strong> Funciona en <strong style="color:#93c5fd;">Windows, Mac, Tablet y Celular</strong> desde cualquier navegador web usando tu cuenta de Google.
+        </div>
+    </div>
+
+    <!-- Módulos -->
+    <section id="modulos" class="sec">
+        <div class="container">
+            <div class="sec-head">
+                <span class="tag">&gt; ARQUITECTURA MODULAR</span>
+                <h2>Todo lo que tu Almacén necesita en <span style="color:#60a5fa;">un solo lugar</span></h2>
+                <p>Controla cada ingreso, salida y saldo de mercadería en tiempo real con trazabilidad completa.</p>
+            </div>
+
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-icon" style="background: rgba(59,130,246,0.15); color: #60a5fa;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+                    </div>
+                    <h3>Dashboard Ejecutivo</h3>
+                    <p>Resumen en tiempo real de productos, stock valorizado, alertas de reposición y movimientos recientes.</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon" style="background: rgba(34,197,94,0.15); color: #4ade80;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    </div>
+                    <h3>Productos y Categorías</h3>
+                    <p>Catálogo organizado por SKU, categoría, unidad de medida, ubicación y stock mínimo.</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon" style="background: rgba(20,184,166,0.15); color: #5eead4;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6"/></svg>
+                    </div>
+                    <h3>Entradas y Salidas</h3>
+                    <p>Registro ágil de recepciones de mercadería y despachos con actualización automática de saldos.</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon" style="background: rgba(245,158,11,0.15); color: #fbbf24;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+                    </div>
+                    <h3>Kardex y Trazabilidad</h3>
+                    <p>Historial detallado de cada movimiento por producto, fecha, responsable y documento.</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon" style="background: rgba(168,85,247,0.15); color: #c084fc;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    </div>
+                    <h3>Proveedores</h3>
+                    <p>Directorio completo de proveedores, historial de ingresos y datos de contacto.</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon" style="background: rgba(239,68,68,0.15); color: #f87171;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Usuarios y Respaldos</h3>
+                    <p>Control de acceso por usuario y módulo de respaldo/restauración en Google Drive.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria" class="sec sec-alt">
+        <div class="container">
+            <div class="sec-head">
+                <span class="tag">&gt; INTERFAZ DEL SISTEMA</span>
+                <h2>Explora <span style="color:#60a5fa;">LogisPro Web</span> por dentro</h2>
+                <p>Haz clic en cualquier captura para ampliarla y conocer cada módulo del sistema.</p>
+            </div>
+            <div class="modules-grid" id="galleryGrid">
+                <a href="web_logis_img/pag4_img1.webp" class="module-card gallery-item" style="padding:10px; display:block;">
+                    <img src="web_logis_img/pag4_img1.webp" alt="LogisPro Captura 1" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px;">
+                </a>
+                <a href="web_logis_img/pag4_img2.webp" class="module-card gallery-item" style="padding:10px; display:block;">
+                    <img src="web_logis_img/pag4_img2.webp" alt="LogisPro Captura 2" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px;">
+                </a>
+                <a href="web_logis_img/pag4_img3.webp" class="module-card gallery-item" style="padding:10px; display:block;">
+                    <img src="web_logis_img/pag4_img3.webp" alt="LogisPro Captura 3" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px;">
+                </a>
+                <a href="web_logis_img/pag4_img4.webp" class="module-card gallery-item" style="padding:10px; display:block;">
+                    <img src="web_logis_img/pag4_img4.webp" alt="LogisPro Captura 4" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px;">
+                </a>
+                <a href="web_logis_img/pag5_img1.webp" class="module-card gallery-item" style="padding:10px; display:block;">
+                    <img src="web_logis_img/pag5_img1.webp" alt="LogisPro Captura 5" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px;">
+                </a>
+                <a href="web_logis_img/pag5_img2.webp" class="module-card gallery-item" style="padding:10px; display:block;">
+                    <img src="web_logis_img/pag5_img2.webp" alt="LogisPro Captura 6" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px;">
+                </a>
+                <a href="web_logis_img/pag5_img3.webp" class="module-card gallery-item" style="padding:10px; display:block;">
+                    <img src="web_logis_img/pag5_img3.webp" alt="LogisPro Captura 7" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px;">
+                </a>
+                <a href="web_logis_img/pag5_img4.webp" class="module-card gallery-item" style="padding:10px; display:block;">
+                    <img src="web_logis_img/pag5_img4.webp" alt="LogisPro Captura 8" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px;">
+                </a>
+                <a href="web_logis_img/pag6_img1.webp" class="module-card gallery-item" style="padding:10px; display:block;">
+                    <img src="web_logis_img/pag6_img1.webp" alt="LogisPro Captura 9" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px;">
+                </a>
+                <a href="web_logis_img/pag6_img2.webp" class="module-card gallery-item" style="padding:10px; display:block;">
+                    <img src="web_logis_img/pag6_img2.webp" alt="LogisPro Captura 10" style="width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px;">
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo funciona y requisitos -->
+    <section id="como-funciona" class="sec">
+        <div class="container">
+            <div class="sec-head">
+                <span class="tag">&gt; ARQUITECTURA CLOUD</span>
+                <h2>¿Cómo funciona y <span style="color:#4ade80;">qué necesitas</span>?</h2>
+                <p>Sin servidores costosos ni pagos mensuales: toda la infraestructura corre de forma segura en tu propia cuenta de Google.</p>
+            </div>
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-icon" style="background: rgba(59,130,246,0.15); color: #60a5fa;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                    </div>
+                    <h3>1. Solo necesitas una cuenta Google</h3>
+                    <p>Basta con tener una cuenta gratuita de Gmail / Google Drive. Nosotros realizamos la instalación remota vía AnyDesk directamente en tu cuenta.</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon" style="background: rgba(34,197,94,0.15); color: #4ade80;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                    </div>
+                    <h3>2. Base de datos en Google Sheets</h3>
+                    <p>Tus productos, entradas, salidas, kardex y proveedores se almacenan en tu propio Google Sheets, con respaldos automáticos en Drive.</p>
+                </div>
+                <div class="module-card">
+                    <div class="module-icon" style="background: rgba(20,184,166,0.15); color: #5eead4;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h3>3. Acceso Web Multiusuario</h3>
+                    <p>Recibes un enlace privado para ingresar desde cualquier navegador (PC, laptop, tablet o celular) con usuario y contraseña propios.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Precio -->
+    <section id="precio" class="sec">
+        <div class="container">
+            <div class="sec-head">
+                <span class="tag">&gt; ACCESO PERMANENTE</span>
+                <h2>Pago Único, <span style="color:#4ade80;">Sin Mensualidades</span></h2>
+                <p>Adquiere el código fuente completo e instálalo en tu propio Google Drive para tener el control total de tu almacén.</p>
+            </div>
+
+            <div class="pricing-wrap">
+                <div class="pricing-card">
+                    <span class="badge-pill">VERSIÓN COMPLETA CLOUD</span>
+                    <h3 style="font-size:1.5rem; margin-bottom:6px;">LogisPro Web</h3>
+                    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:20px;">Entrega total del código fuente + Instalación remota vía AnyDesk</p>
+
+                    <div style="display:flex; justify-content:center; align-items:baseline; gap:8px; margin-bottom:6px;">
+                        <span style="font-size:1.4rem; color:var(--muted); font-weight:700;">S/</span>
+                        <span class="price-val">30</span>
+                        <span style="font-size:1.1rem; color:var(--muted); margin-left:6px;">| $10 USD</span>
+                    </div>
+                    <p style="color:var(--emerald); font-size:0.88rem; font-weight:600;">Pago único · Sin renovaciones</p>
+
+                    <ul class="pricing-list">
+                        <li>✓ Entrega completa de todo el código fuente del sistema</li>
+                        <li>✓ Instalación remota incluida vía AnyDesk en tu cuenta Google</li>
+                        <li>✓ Base de datos automática en tu Google Sheets</li>
+                        <li>✓ Control de entradas, salidas, kardex y proveedores</li>
+                        <li>✓ Respaldos automáticos en tu carpeta de Google Drive</li>
+                    </ul>
+
+                    <div style="display:grid; gap:10px;">
+                        <button type="button" class="btn btn-wsp" id="openPayPrice" style="width:100%;">
+                            Adquirir Ahora (S/ 30 / $10 USD)
+                        </button>
+                        <a href="https://wa.me/51922784328?text=Hola%20%F0%9F%91%8B%2C%20estoy%20interesado%20en%20el%20sistema%20web%20*LogisPro*%20para%20gesti%C3%B3n%20de%20almacenes.%20%C2%BFPodr%C3%ADas%20brindarme%20m%C3%A1s%20informaci%C3%B3n%3F"
+                            target="_blank" class="btn btn-ghost" style="width:100%;">
+                            ¿Tienes dudas? Solicitar más información
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="ix-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+                        <img src="img/logo.jpeg" alt="Logo Sistemas Excel"
+                            style="height:36px; width:36px; object-fit:cover; border-radius:8px; box-shadow:0 0 0 2px rgba(34,197,94,.4);">
+                        <span style="color:#fff; font-weight:700; font-family:'Poppins',sans-serif; letter-spacing:-.02em;">SISTEMAS <span style="color:var(--emerald);">EXCEL</span></span>
+                    </div>
+                    <p style="font-size:0.9rem;">Soluciones tecnológicas accesibles para transformar el flujo de trabajo de emprendedores en toda Latinoamérica.</p>
+                    <p style="font-size:0.82rem; margin-top:20px;">© 2026 Copyright: <a href="https://sistemasexcel.site" style="color:#fff;">https://sistemasexcel.site</a></p>
+                </div>
+                <div>
+                    <h6>NUESTROS SISTEMAS</h6>
+                    <a href="ventas.html" class="footer-link">Ventas e Inventario</a>
+                    <a href="cotizaciones.html" class="footer-link">Sistema de Cotizaciones</a>
+                    <a href="botica.html" class="footer-link">BoticaPro EX 13.5</a>
+                    <a href="veterinaria.html" class="footer-link">VET-SYSTEM PRO</a>
+                    <a href="vetpro.html" class="footer-link">VETPRO Web</a>
+                    <a href="logispro.html" class="footer-link">LogisPro Web</a>
+                </div>
+                <div>
+                    <h6>NAVEGACIÓN</h6>
+                    <a href="index.html" class="footer-link">Inicio</a>
+                    <a href="#modulos" class="footer-link">Módulos</a>
+                    <a href="#galeria" class="footer-link">Capturas</a>
+                    <a href="#como-funciona" class="footer-link">Cómo funciona</a>
+                    <a href="#precio" class="footer-link">Precios</a>
+                </div>
+                <div>
+                    <h6>CONTACTO DE SOPORTE</h6>
+                    <p style="font-size:0.9rem; margin-bottom:8px; display:flex; align-items:center; gap:8px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        +51 922 784 328
+                    </p>
+                    <p style="font-size:0.9rem; margin-bottom:14px; display:flex; align-items:center; gap:8px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        soporte@sistemasexcel.site
+                    </p>
+                    <div class="social-icons">
+                        <a href="https://www.youtube.com/@SISTEMASEXCEL" target="_blank" aria-label="YouTube">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <a href="https://www.facebook.com/mksistemas27" target="_blank" aria-label="Facebook">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://www.tiktok.com/@sistemasexcel" target="_blank" aria-label="TikTok">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Pagos JS Puro -->
+    <div class="modal-backdrop" id="paymentModal" aria-hidden="true">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h5 style="margin:0; font-size:1.1rem;">Elige tu método de pago</h5>
+                <button class="modal-close" id="closeModal" aria-label="Cerrar">&times;</button>
+            </div>
+            <div class="modal-tabs">
+                <button class="tab-btn active" data-tab="peru">Pago Nacional (Perú)</button>
+                <button class="tab-btn" data-tab="intl">Pago Internacional</button>
+            </div>
+            <div class="tab-panel active" id="tab-peru">
+                <h4 style="text-align:center; margin-bottom:8px;">Pago con Yape / Plin (Perú)</h4>
+                <p style="text-align:center; font-size:0.92rem; color:var(--muted);">Realiza el pago y envía el comprobante por WhatsApp para recibir tu paquete completo de inmediato.</p>
+                <div class="yape-grid">
+                    <div style="text-align:center;">
+                        <img src="img/YAPE-.webp" alt="QR Yape Plin" style="max-width:210px; width:100%; border-radius:12px;">
+                    </div>
+                    <div style="border:1px solid var(--line); border-radius:14px; padding:22px; text-align:center; background:rgba(255,255,255,0.03);">
+                        <p style="font-size:2rem; font-weight:800; color:var(--emerald); margin-bottom:8px;">S/30.00</p>
+                        <h6 style="margin-bottom:6px;">Yape / Plin</h6>
+                        <p style="font-size:0.9rem; margin-bottom:4px;"><strong>Titular:</strong> JOEL V.</p>
+                        <p style="font-size:0.9rem;"><strong>Número:</strong> 931301498</p>
+                    </div>
+                </div>
+                <a href="https://wa.me/51922784328?text=Hola%2C%20acabo%20de%20realizar%20el%20pago%20de%20S/30%20por%20Yape/Plin%20para%20LogisPro%20Web."
+                    target="_blank" class="btn btn-wsp" style="width:100%;">
+                    Enviar comprobante Yape/Plin por WhatsApp
+                </a>
+            </div>
+            <div class="tab-panel" id="tab-intl" style="text-align:center;">
+                <h4 style="margin-bottom:8px;">Pago Internacional ($10 USD)</h4>
+                <p style="font-size:0.94rem; color:var(--muted); margin-bottom:22px;">Escríbenos por WhatsApp para enviarte el enlace directo de pago internacional ($10 USD).</p>
+                <a href="https://wa.me/51922784328?text=Hola%2C%20deseo%20adquirir%20LogisPro%20Web%20(%2410%20USD)%20por%20enlace%20de%20pago."
+                    target="_blank" class="btn" style="width:100%; background:linear-gradient(135deg, #2563eb, #1d4ed8); color:#fff;">
+                    Solicitar enlace de pago ($10 USD)
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Menú móvil
+        document.getElementById('navToggle').addEventListener('click', function () {
+            document.getElementById('navLinks').classList.toggle('open');
+        });
+
+        // Modal de pago en JS puro
+        const modal = document.getElementById('paymentModal');
+        const openBtns = [document.getElementById('openPayHero'), document.getElementById('openPayPrice')];
+        openBtns.forEach(btn => {
+            if (btn) btn.addEventListener('click', () => modal.classList.add('open'));
+        });
+        document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+        // Tabs del modal
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Lightbox con navegación (anterior/siguiente), swipe y botón cerrar en JS puro
+        const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+        let currentIdx = 0;
+
+        const lb = document.createElement('div');
+        lb.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.94);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;user-select:none;';
+
+        const lbClose = document.createElement('button');
+        lbClose.innerHTML = '&times;';
+        lbClose.setAttribute('aria-label', 'Cerrar');
+        lbClose.style.cssText = 'position:absolute;top:18px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:rgba(15,23,42,0.85);color:#fff;font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;';
+
+        const lbPrev = document.createElement('button');
+        lbPrev.innerHTML = '&#10094;';
+        lbPrev.setAttribute('aria-label', 'Anterior');
+        lbPrev.style.cssText = 'position:absolute;left:16px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:rgba(15,23,42,0.85);color:#fff;font-size:22px;cursor:pointer;';
+
+        const lbNext = document.createElement('button');
+        lbNext.innerHTML = '&#10095;';
+        lbNext.setAttribute('aria-label', 'Siguiente');
+        lbNext.style.cssText = 'position:absolute;right:16px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:rgba(15,23,42,0.85);color:#fff;font-size:22px;cursor:pointer;';
+
+        const lbImg = document.createElement('img');
+        lbImg.style.cssText = 'max-width:88%;max-height:86vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.8);object-fit:contain;';
+
+        const lbCounter = document.createElement('div');
+        lbCounter.style.cssText = 'position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:#cbd5e1;font-size:0.9rem;font-weight:600;background:rgba(15,23,42,0.8);padding:5px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.15);';
+
+        lb.append(lbClose, lbPrev, lbImg, lbNext, lbCounter);
+        document.body.appendChild(lb);
+
+        function showSlide(idx) {
+            currentIdx = (idx + galleryItems.length) % galleryItems.length;
+            lbImg.src = galleryItems[currentIdx].href;
+            lbCounter.textContent = (currentIdx + 1) + ' / ' + galleryItems.length;
+        }
+
+        galleryItems.forEach((item, idx) => {
+            item.addEventListener('click', e => {
+                e.preventDefault();
+                showSlide(idx);
+                lb.style.display = 'flex';
+            });
+        });
+
+        lbClose.addEventListener('click', () => lb.style.display = 'none');
+        lbPrev.addEventListener('click', e => { e.stopPropagation(); showSlide(currentIdx - 1); });
+        lbNext.addEventListener('click', e => { e.stopPropagation(); showSlide(currentIdx + 1); });
+        lb.addEventListener('click', e => { if (e.target === lb) lb.style.display = 'none'; });
+
+        document.addEventListener('keydown', e => {
+            if (lb.style.display !== 'flex') return;
+            if (e.key === 'Escape') lb.style.display = 'none';
+            if (e.key === 'ArrowLeft') showSlide(currentIdx - 1);
+            if (e.key === 'ArrowRight') showSlide(currentIdx + 1);
+        });
+
+        let touchStartX = 0;
+        lb.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        lb.addEventListener('touchend', e => {
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diff) > 40) showSlide(diff > 0 ? currentIdx - 1 : currentIdx + 1);
+        }, { passive: true });
+
+        // Gráfico Chart.js 4
+        const ctx = document.getElementById('logisChart');
+        if (ctx && typeof Chart !== 'undefined') {
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+                    datasets: [
+                        {
+                            label: 'Entradas',
+                            data: [45, 62, 58, 80, 74, 52],
+                            backgroundColor: 'rgba(74, 222, 128, 0.75)',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Salidas',
+                            data: [30, 48, 42, 55, 61, 38],
+                            backgroundColor: 'rgba(96, 165, 250, 0.75)',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: '#cbd5e1', font: { family: 'Inter', size: 12 } } }
+                    },
+                    scales: {
+                        x: { ticks: { color: '#8b9bb4' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        y: { ticks: { color: '#8b9bb4' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

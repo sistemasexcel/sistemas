@@ -1483,6 +1483,13 @@
 
             <div class="d-flex flex-column gap-4" data-aos="fade-up" data-aos-delay="80">
 
+                <!-- Filtro rápido de catálogo -->
+                <div id="catalogFilter" class="d-flex flex-wrap justify-content-center gap-2 mb-4" data-aos="fade-up">
+                    <button type="button" class="btn btn-success fw-bold px-4 py-2 rounded-pill filter-cat-btn active" data-filter="all">Todos los Sistemas</button>
+                    <button type="button" class="btn btn-outline-light fw-semibold px-4 py-2 rounded-pill filter-cat-btn" data-filter="excel">Sistemas en Excel</button>
+                    <button type="button" class="btn btn-outline-light fw-semibold px-4 py-2 rounded-pill filter-cat-btn" data-filter="web">Sistemas Web / Nube</button>
+                </div>
+
                 <!-- 1. BoticaPro EX 13.5 -->
                 <div class="sld-inner" data-aos="fade-up">
                     <div class="row align-items-center g-4">
@@ -1717,7 +1724,7 @@
                                     <div class="fw-bar">
                                         <span></span><span></span><span></span><small>VETPRO Web</small>
                                     </div>
-                                    <img src="web_vet_img/1.png" alt="VETPRO Web">
+                                    <img src="web_vet_img/1.webp" alt="VETPRO Web">
                                 </div>
                             </div>
                         </div>
@@ -1735,6 +1742,43 @@
                                 <div class="d-flex flex-wrap gap-2">
                                     <a href="vetpro.html" class="sld-btn text-decoration-none">🌐 Ver detalles</a>
                                     <button type="button" class="sld-btn-ghost text-decoration-none border-0" data-bs-toggle="modal" data-bs-target="#whatsappContactModal" data-system-id="vetcarepro"><i class="fab fa-whatsapp text-success"></i> WhatsApp</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. LogisPro Web -->
+                <div class="sld-inner" data-aos="fade-up">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-7">
+                            <div class="sld-media">
+                                <div class="sld-badge-group">
+                                    <span class="sld-badge web">Web · Nube</span>
+                                    <span class="sld-device-tag web-all"><i class="fas fa-mobile-alt me-1"></i><i class="fas fa-laptop me-1"></i> Todos los dispositivos</span>
+                                </div>
+                                <div class="sld-frame">
+                                    <div class="fw-bar">
+                                        <span></span><span></span><span></span><small>LogisPro Web</small>
+                                    </div>
+                                    <img src="web_logis_img/pag4_img1.webp" alt="LogisPro Web">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="sld-body">
+                                <span class="sld-cat">Almacenes e Inventarios · Cloud</span>
+                                <h3>LogisPro Web</h3>
+                                <p class="desc">Sistema web integral para control de almacenes, entradas, salidas y kardex en tu Google Drive, sin mensualidades.</p>
+                                <ul class="sld-features">
+                                    <li><i class="bi bi-check-circle-fill"></i> Dashboard, Entradas, Salidas y Kardex</li>
+                                    <li><i class="bi bi-check-circle-fill"></i> Control de Stock Mínimo y Proveedores</li>
+                                    <li><i class="bi bi-check-circle-fill"></i> 100% Web Multiplataforma</li>
+                                </ul>
+                                <div class="sld-price"><small>Precio único</small>S/ 30.00 | $10 USD</div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a href="logispro.html" class="sld-btn text-decoration-none">🌐 Ver detalles</a>
+                                    <a href="https://wa.me/51922784328?text=Hola%20%F0%9F%91%8B%2C%20estoy%20interesado%20en%20el%20sistema%20web%20*LogisPro*%20para%20gesti%C3%B3n%20de%20almacenes." target="_blank" class="sld-btn-ghost text-decoration-none border-0"><i class="fab fa-whatsapp text-success"></i> WhatsApp</a>
                                 </div>
                             </div>
                         </div>
@@ -2524,6 +2568,27 @@
         });
     </script>
 
+    <script>
+        document.querySelectorAll('.filter-cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-cat-btn').forEach(b => {
+                    b.classList.remove('btn-success', 'active');
+                    b.classList.add('btn-outline-light');
+                });
+                btn.classList.remove('btn-outline-light');
+                btn.classList.add('btn-success', 'active');
+                const f = btn.dataset.filter;
+                document.querySelectorAll('.sld-inner').forEach(card => {
+                    const isWeb = !!card.querySelector('.sld-badge.web');
+                    if (f === 'all' || (f === 'web' && isWeb) || (f === 'excel' && !isWeb)) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
 </body>
 
 </html>
